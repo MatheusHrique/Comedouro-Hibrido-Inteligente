@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comedouro Híbrido Inteligente - Conceito de Produto</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom styles for specific interactions */
+        .feeder-lid {
+            transition: transform 0.5s ease-in-out, background-color 0.3s;
+            transform-origin: top;
+        }
+        .lid-open {
+            transform: rotateX(90deg);
+            opacity: 0.2;
+        }
+        .lid-closed {
+            transform: rotateX(0deg);
+            opacity: 1;
+        }
+        .kibble {
+            animation: fall 0.5s linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(60px); opacity: 0; }
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+    </style>
+    <!-- Chosen Palette: Hygienic & Modern - Slate (Structure), Teal (Hygiene/Safety), Amber (Warning/Attention), White (Cleanliness) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Hook the user with the core value proposition (Hygiene + Automation).
+         2. The Problem Analysis: Interactive cards explaining the "Why" (Vomit, Insects, Oxidation).
+         3. Market Gap Visualization: A Radar Chart comparing existing solutions vs. the proposed Hybrid to visualize the "Blue Ocean".
+         4. The Solution (Engineering Deep Dive): A fully interactive simulator of the device's logic (Sensor + Weight = Action) allowing the user to "test" the engineering concepts discussed.
+         5. Technical Specs & Design: Grid layout detailing materials and anti-fraud mechanisms.
+         6. Business Viability: Summary of target audience and competitive advantage.
+    -->
+    <!-- Visualization & Content Choices:
+         - Market Comparison -> Radar Chart -> Best way to show multi-axis superiority (Freshness, Hygiene, Portion Control) against competitors.
+         - Device Logic -> Interactive Simulator (DOM manipulation) -> Allows user to understand the complex "If/Else" logic of the weight sensor and motion sensor described in the report.
+         - Problem Identification -> Icon/Card Grid -> Quick scanning of the pain points.
+         - Structure -> Single page vertical scroll with clear section breaks for storytelling.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-teal-600">SmartFeed<span class="text-slate-500">Hybrid</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <button onclick="scrollToSection('problem')" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">O Problema</button>
+                    <button onclick="scrollToSection('market')" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">Comparativo</button>
+                    <button onclick="scrollToSection('solution')" class="text-slate-600 hover:text-teal-600 px-3 py-2 rounded-md text-sm font-medium">A Solução</button>
+                    <button onclick="scrollToSection('simulation')" class="bg-teal-600 text-white hover:bg-teal-700 px-4 py-2 rounded-md text-sm font-medium">Simulador</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 py-16 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl tracking-tight font-extrabold text-slate-900 sm:text-5xl md:text-6xl">
+                <span class="block">O Fim da "Ração Velha"</span>
+                <span class="block text-teal-600">Comedouro Híbrido Inteligente</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-500">
+                Uma solução de engenharia para higiene extrema. Combina vedação hermética contra insetos com dispensa automática de ração sempre fresca.
+            </p>
+            <div class="mt-8 flex justify-center gap-4">
+                <button onclick="scrollToSection('simulation')" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-teal-600 hover:bg-teal-700">
+                    Testar o Protótipo Virtual
+                </button>
+                <button onclick="scrollToSection('problem')" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-teal-700 bg-teal-100 hover:bg-teal-200">
+                    Entender o Problema
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: The Problem -->
+    <section id="problem" class="py-16 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-slate-900">Por que gatos recusam comida?</h2>
+                <p class="mt-4 text-lg text-slate-500 max-w-3xl mx-auto">
+                    A dedução foi precisa: a saúde do gato está diretamente ligada à oxidação do alimento e à contaminação ambiental. Identificamos três pilares críticos que os comedouros atuais ignoram.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white overflow-hidden shadow rounded-lg hover:shadow-lg transition-shadow duration-300 border-t-4 border-amber-500">
+                    <div class="px-4 py-5 sm:p-6">
+                        <div class="text-amber-500 text-3xl mb-4 text-center">☣️</div>
+                        <h3 class="text-lg leading-6 font-medium text-slate-900 text-center">Oxidação & Ranço</h3>
+                        <p class="mt-2 text-sm text-slate-600">
+                            A ração exposta ao ar oxida em horas. Gatos, com olfato apurado, sentem o cheiro de "ranço" e sentem náusea, recusando-se a comer até que ração nova seja servida.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white overflow-hidden shadow rounded-lg hover:shadow-lg transition-shadow duration-300 border-t-4 border-red-500">
+                    <div class="px-4 py-5 sm:p-6">
+                        <div class="text-red-500 text-3xl mb-4 text-center">🐛</div>
+                        <h3 class="text-lg leading-6 font-medium text-slate-900 text-center">Contaminação por Insetos</h3>
+                        <p class="mt-2 text-sm text-slate-600">
+                            Potes abertos são convites para baratas e formigas. Além do risco de doenças, o rastro químico (feromônios) deixado pelos insetos causa repulsa imediata no felino.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white overflow-hidden shadow rounded-lg hover:shadow-lg transition-shadow duration-300 border-t-4 border-blue-500">
+                    <div class="px-4 py-5 sm:p-6">
+                        <div class="text-blue-500 text-3xl mb-4 text-center">🤢</div>
+                        <h3 class="text-lg leading-6 font-medium text-slate-900 text-center">Jejum & Vômito</h3>
+                        <p class="mt-2 text-sm text-slate-600">
+                            Para evitar a comida ruim, o gato faz jejum prolongado. Isso causa acúmulo de ácido estomacal e vômito de bile. Ele precisa comer pouco e frequentemente (10-20x dia).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Market Analysis (Charts) -->
+    <section id="market" class="py-16 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-10">
+                <h2 class="text-base text-teal-600 font-semibold tracking-wide uppercase">Análise de Mercado</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    O Nicho Inexplorado
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-slate-500 lg:mx-auto">
+                    Comparando as soluções atuais, fica claro que nenhuma resolve todos os problemas simultaneamente. O "Híbrido Inteligente" preenche lacunas críticas de higiene e automação.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-12">
+                <!-- Chart Container -->
+                <div class="w-full md:w-1/2 p-4 bg-slate-50 rounded-xl shadow-inner border border-slate-100">
+                    <h4 class="text-center font-bold text-slate-700 mb-4">Comparativo de Funcionalidades</h4>
+                    <div class="chart-container">
+                        <canvas id="marketRadarChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-slate-400 mt-2">Dados baseados na análise funcional dos produtos.</p>
+                </div>
+
+                <!-- Textual Analysis -->
+                <div class="w-full md:w-1/2 space-y-6">
+                    <div class="bg-teal-50 border-l-4 border-teal-500 p-4">
+                        <h4 class="font-bold text-teal-800">O Comedouro Comum</h4>
+                        <p class="text-sm text-teal-700">Falha em tudo exceto simplicidade. Zero proteção contra oxidação ou insetos.</p>
+                    </div>
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-4">
+                        <h4 class="font-bold text-blue-800">Automático (Dispenser)</h4>
+                        <p class="text-sm text-blue-700">Oferece controle de porção, mas o prato fica aberto. A ração dispensada oxida e atrai insetos.</p>
+                    </div>
+                    <div class="bg-indigo-50 border-l-4 border-indigo-500 p-4">
+                        <h4 class="font-bold text-indigo-800">Microchip (Vedação)</h4>
+                        <p class="text-sm text-indigo-700">Protege a ração existente, mas não reabastece. Exige intervenção humana constante.</p>
+                    </div>
+                    <div class="bg-slate-800 text-white p-4 rounded shadow-lg transform scale-105">
+                        <h4 class="font-bold text-amber-400">★ Híbrido Proposto</h4>
+                        <p class="text-sm text-slate-300">A única solução que combina vedação ativa (higiene) com reabastecimento inteligente (frescor).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: The Solution (Engineering Simulator) -->
+    <section id="solution" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-extrabold text-white">Engenharia do Produto</h2>
+                <p class="mt-4 text-xl text-slate-300">
+                    A inovação está na lógica de controle. Experimente o simulador abaixo para entender como os sensores de Peso e Presença trabalham juntos para evitar fraudes e garantir frescor.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8" id="simulation">
+                
+                <!-- Left: Controls -->
+                <div class="w-full lg:w-1/3 bg-slate-800 p-6 rounded-lg shadow-xl border border-slate-700">
+                    <h3 class="text-xl font-bold mb-6 text-teal-400">Painel de Controle (Simulação)</h3>
+                    
+                    <!-- Cat Presence Control -->
+                    <div class="mb-8">
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Sensor de Presença (Gato)</label>
+                        <div class="flex gap-4">
+                            <button id="btn-cat-arrive" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none transition">
+                                Gato Chegou
+                            </button>
+                            <button id="btn-cat-leave" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded focus:outline-none transition opacity-50 cursor-not-allowed" disabled>
+                                Gato Saiu
+                            </button>
+                        </div>
+                        <p id="cat-status" class="mt-2 text-xs text-slate-400">Status: Gato longe.</p>
+                    </div>
+
+                    <!-- Bowl Weight Control -->
+                    <div class="mb-8">
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Sensor de Peso (Pote)</label>
+                        <input type="range" id="weight-slider" min="0" max="50" value="0" class="w-full h-2 bg-slate-600 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-slate-400 mt-1">
+                            <span>0g (Vazio)</span>
+                            <span id="weight-display">0g</span>
+                            <span>50g (Cheio)</span>
+                        </div>
+                        <p class="mt-2 text-xs text-slate-400">Limite para reabastecer: &lt; 10g</p>
+                    </div>
+
+                    <!-- Eat Action -->
+                    <div>
+                         <button id="btn-cat-eat" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded focus:outline-none transition opacity-50 cursor-not-allowed" disabled>
+                            Simular Gato Comendo (-5g)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Visualization -->
+                <div class="w-full lg:w-2/3 bg-slate-100 rounded-lg shadow-2xl relative overflow-hidden flex flex-col items-center justify-center p-8 min-h-[400px]">
+                    
+                    <!-- Machine Visual -->
+                    <div class="relative w-64 h-64">
+                        <!-- Hopper (Reservoir) -->
+                        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-slate-300 rounded-t-lg border-2 border-slate-400 flex items-center justify-center z-10">
+                            <span class="text-slate-500 font-bold text-xs uppercase tracking-widest">Reservatório</span>
+                            <!-- Dispenser Nozzle -->
+                            <div class="absolute -bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-4 bg-slate-500"></div>
+                        </div>
+
+                        <!-- Kibble Animation Area -->
+                        <div id="kibble-area" class="absolute top-32 left-1/2 transform -translate-x-1/2 w-20 h-20 pointer-events-none z-20"></div>
+
+                        <!-- Lid Mechanism -->
+                        <div id="lid" class="feeder-lid lid-closed absolute top-40 left-1/2 transform -translate-x-1/2 w-48 h-24 bg-teal-600/90 rounded-t-full border-4 border-slate-200 z-30 shadow-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm drop-shadow-md">TAMPA HERMÉTICA</span>
+                        </div>
+
+                        <!-- Bowl -->
+                        <div class="absolute top-44 left-1/2 transform -translate-x-1/2 w-44 h-16 bg-white rounded-b-3xl border-2 border-slate-300 shadow-inner flex items-end justify-center pb-2 z-0">
+                             <div id="food-level" class="w-3/4 bg-amber-600 rounded-b-xl transition-all duration-500" style="height: 0%;"></div>
+                        </div>
+
+                        <!-- Base/Scale -->
+                        <div class="absolute top-60 left-1/2 transform -translate-x-1/2 w-56 h-4 bg-slate-800 rounded-full shadow-xl z-[-1]"></div>
+                    </div>
+
+                    <!-- System Log / Status -->
+                    <div class="mt-12 w-full max-w-lg bg-white rounded border border-slate-300 p-4">
+                        <h4 class="text-slate-800 font-bold text-sm border-b pb-2 mb-2">Log do Sistema Lógico</h4>
+                        <div id="system-log" class="text-xs font-mono text-slate-600 h-24 overflow-y-auto space-y-1">
+                            <div class="text-slate-400">Aguardando interação...</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Specifications & Summary -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                
+                <!-- Features List -->
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Especificações Técnicas</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 font-bold text-xs">1</div>
+                            <div class="ml-4">
+                                <p class="text-lg font-medium text-slate-900">Vedação Inteligente</p>
+                                <p class="text-slate-500">Tampa motorizada com vedação de silicone. Só abre quando o sensor infravermelho ou RFID detecta o gato.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 font-bold text-xs">2</div>
+                            <div class="ml-4">
+                                <p class="text-lg font-medium text-slate-900">Dispensa Condicional</p>
+                                <p class="text-slate-500">Rosca de Arquimedes acionada apenas se: (Presença = Sim) E (Peso < 10g). Evita superalimentação e transbordo.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 font-bold text-xs">3</div>
+                            <div class="ml-4">
+                                <p class="text-lg font-medium text-slate-900">Design Ergonômico</p>
+                                <p class="text-slate-500">Prato raso e largo em Cerâmica ou Inox. Evita a "fadiga dos bigodes" e é fácil de limpar.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Target Audience -->
+                <div class="bg-slate-50 p-8 rounded-xl border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Público-Alvo Ideal</h3>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">🐈</span>
+                            <span class="text-slate-700 font-medium">Gatos com sensibilidade digestiva</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">🏙️</span>
+                            <span class="text-slate-700 font-medium">Lares com baratas ou formigas</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">✈️</span>
+                            <span class="text-slate-700 font-medium">Donos que viajam frequentemente</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-2xl">👩‍⚕️</span>
+                            <span class="text-slate-700 font-medium">Tutores focados em saúde preventiva</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-slate-200">
+                        <p class="text-sm text-slate-500 italic">
+                            "O produto não é um conceito novo, mas a combinação das funcionalidades é inovadora e pode ser uma excelente ideia de negócio."
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p>&copy; 2025 Conceito SmartFeed Hybrid. Baseado em Análise de Engenharia e Mercado.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Logic ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Chart.js Initialization ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('marketRadarChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Higiene (Anti-Inseto)', 'Frescor (Anti-Oxidação)', 'Controle de Porção', 'Acessibilidade ($)', 'Autonomia'],
+                    datasets: [
+                        {
+                            label: 'Híbrido Inteligente',
+                            data: [100, 100, 100, 40, 90], // High performance, higher price (lower accessibility)
+                            fill: true,
+                            backgroundColor: 'rgba(20, 184, 166, 0.2)', // Teal
+                            borderColor: 'rgb(20, 184, 166)',
+                            pointBackgroundColor: 'rgb(20, 184, 166)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(20, 184, 166)'
+                        },
+                        {
+                            label: 'Comedouro Automático',
+                            data: [30, 40, 90, 60, 100], // Good autonomy/portion, bad hygiene/freshness
+                            fill: true,
+                            backgroundColor: 'rgba(59, 130, 246, 0.2)', // Blue
+                            borderColor: 'rgb(59, 130, 246)',
+                            pointBackgroundColor: 'rgb(59, 130, 246)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(59, 130, 246)'
+                        },
+                        {
+                            label: 'Comedouro Comum',
+                            data: [10, 10, 0, 100, 0], // Cheap, but fails everywhere else
+                            fill: true,
+                            backgroundColor: 'rgba(251, 191, 36, 0.2)', // Amber
+                            borderColor: 'rgb(251, 191, 36)',
+                            pointBackgroundColor: 'rgb(251, 191, 36)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(251, 191, 36)'
+                        }
+                    ]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    elements: {
+                        line: { borderWidth: 3 }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false } // Hide numbers for cleaner look
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        });
+
+        // --- Simulator Logic ---
+        
+        // State
+        const state = {
+            catPresent: false,
+            bowlWeight: 0,
+            lidOpen: false,
+            minWeightThreshold: 10, // grams
+            dispenseAmount: 15, // grams
+            maxCapacity: 50 // grams
+        };
+
+        // DOM Elements
+        const btnCatArrive = document.getElementById('btn-cat-arrive');
+        const btnCatLeave = document.getElementById('btn-cat-leave');
+        const btnEat = document.getElementById('btn-cat-eat');
+        const weightSlider = document.getElementById('weight-slider');
+        const weightDisplay = document.getElementById('weight-display');
+        const lidEl = document.getElementById('lid');
+        const foodLevelEl = document.getElementById('food-level');
+        const logEl = document.getElementById('system-log');
+        const catStatusEl = document.getElementById('cat-status');
+        const kibbleArea = document.getElementById('kibble-area');
+
+        // Helper: Log message
+        function addLog(msg, type = 'info') {
+            const div = document.createElement('div');
+            const time = new Date().toLocaleTimeString().split(' ')[0];
+            div.innerHTML = `<span class="text-slate-400">[${time}]</span> <span class="${type === 'action' ? 'text-teal-600 font-bold' : type === 'error' ? 'text-red-500' : 'text-slate-700'}">${msg}</span>`;
+            logEl.prepend(div);
+        }
+
+        // Helper: Update Visuals
+        function updateVisuals() {
+            // Weight Display
+            weightDisplay.innerText = `${state.bowlWeight}g`;
+            weightSlider.value = state.bowlWeight;
+            
+            // Food visual height (max 50g = 100% height)
+            const heightPerc = Math.min((state.bowlWeight / state.maxCapacity) * 100, 100);
+            foodLevelEl.style.height = `${heightPerc}%`;
+
+            // Lid Visual
+            if (state.lidOpen) {
+                lidEl.classList.remove('lid-closed');
+                lidEl.classList.add('lid-open');
+                lidEl.innerHTML = ""; // Hide text when open
+            } else {
+                lidEl.classList.remove('lid-open');
+                lidEl.classList.add('lid-closed');
+                lidEl.innerHTML = '<span class="text-white font-bold text-sm drop-shadow-md">TAMPA HERMÉTICA</span>';
+            }
+
+            // Button States
+            btnCatArrive.disabled = state.catPresent;
+            btnCatArrive.classList.toggle('opacity-50', state.catPresent);
+            btnCatArrive.classList.toggle('cursor-not-allowed', state.catPresent);
+
+            btnCatLeave.disabled = !state.catPresent;
+            btnCatLeave.classList.toggle('opacity-50', !state.catPresent);
+            btnCatLeave.classList.toggle('cursor-not-allowed', !state.catPresent);
+
+            // Can only eat if cat is present, lid is open, and there is food
+            const canEat = state.catPresent && state.lidOpen && state.bowlWeight > 0;
+            btnEat.disabled = !canEat;
+            btnEat.classList.toggle('opacity-50', !canEat);
+            btnEat.classList.toggle('cursor-not-allowed', !canEat);
+
+            catStatusEl.innerText = state.catPresent ? "Status: Gato detectado (Proximidade/RFID)" : "Status: Nenhum gato detectado";
+            catStatusEl.className = state.catPresent ? "mt-2 text-xs text-green-600 font-bold" : "mt-2 text-xs text-slate-400";
+        }
+
+        // Logic: Cat Arrives
+        btnCatArrive.addEventListener('click', () => {
+            state.catPresent = true;
+            addLog("Sensor detectou presença do gato.", "info");
+            
+            // Step 1: Open Lid
+            setTimeout(() => {
+                state.lidOpen = true;
+                addLog("Ação: Abrindo tampa hermética.", "action");
+                updateVisuals();
+
+                // Step 2: Check Weight Logic
+                checkDispenseLogic();
+
+            }, 500); // Small delay for realism
+            updateVisuals();
+        });
+
+        // Logic: Check Dispense Condition
+        function checkDispenseLogic() {
+            setTimeout(() => {
+                addLog(`Sensor de Peso: Leitura atual ${state.bowlWeight}g.`);
+                
+                if (state.bowlWeight < state.minWeightThreshold) {
+                    addLog(`Peso (${state.bowlWeight}g) < Limite Mínimo (${state.minWeightThreshold}g).`, "info");
+                    dispenseFood();
+                } else {
+                    addLog(`Peso suficiente (${state.bowlWeight}g). Dispensa NÃO acionada para evitar transbordo/sobra.`, "info");
+                }
+            }, 800);
+        }
+
+        // Logic: Dispense Food
+        function dispenseFood() {
+            addLog("MOTOR ACIONADO: Dispensando ração fresca...", "action");
+            
+            // Animation of falling kibble
+            for(let i=0; i<5; i++) {
+                setTimeout(() => {
+                    const kibble = document.createElement('div');
+                    kibble.className = 'kibble absolute w-2 h-2 bg-amber-700 rounded-full';
+                    kibble.style.left = Math.random() * 40 + 20 + 'px'; // Random horizontal pos inside area
+                    kibbleArea.appendChild(kibble);
+                    
+                    // Cleanup anim DOM
+                    setTimeout(() => kibble.remove(), 600);
+                }, i * 100);
+            }
+
+            // Update State
+            setTimeout(() => {
+                const added = Math.min(state.dispenseAmount, state.maxCapacity - state.bowlWeight);
+                state.bowlWeight += added;
+                addLog(`Abastecimento concluído. Novo peso: ${state.bowlWeight}g.`);
+                updateVisuals();
+            }, 1000);
+        }
+
+        // Logic: Cat Leaves
+        btnCatLeave.addEventListener('click', () => {
+            state.catPresent = false;
+            addLog("Gato se afastou do sensor.", "info");
+            
+            // Close Lid
+            setTimeout(() => {
+                state.lidOpen = false;
+                addLog("Ação: Fechando e selando tampa.", "action");
+                updateVisuals();
+            }, 500);
+            updateVisuals();
+        });
+
+        // Logic: Eat
+        btnEat.addEventListener('click', () => {
+            if (state.bowlWeight > 0) {
+                const bite = Math.min(5, state.bowlWeight);
+                state.bowlWeight -= bite;
+                addLog(`Gato comeu ${bite}g.`, "info");
+                updateVisuals();
+            }
+        });
+
+        // Logic: Manual Slider (for testing edge cases)
+        weightSlider.addEventListener('input', (e) => {
+            state.bowlWeight = parseInt(e.target.value);
+            weightDisplay.innerText = `${state.bowlWeight}g`;
+            updateVisuals(); // Update visuals but don't trigger logic automatically
+        });
+
+        // Init
+        updateVisuals();
+
+    </script>
+</body>
+</html>
